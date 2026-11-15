@@ -31,6 +31,8 @@ Ratchet per Mesaj: La fiecare mesaj trimis, lantul avanseaza prin HKDF-SHA256, g
 Plic SPC2 AEAD: Mesajul este criptat cu XChaCha20-Poly1305 (Nonce de 24 octeți + Tag 128-bit + AAD context binding care leaga antetul de ID-urile partenerilor).
 6.
 Anti-Replay si Skip Window: Fereastra de skip permite acceptarea mesajelor sosite in alta ordinea (pana la 1024 de mesaje in TreeMap/dict), respingand pachetele duplicate sau vechi.
+
+
 4. Criptografia in Grupuri (Secret de Epoca & GSK1)
 Grupurile permit comunicarea securizata intre mai multi utilizatori (de exemplu, 1 utilizator Android si 2 utilizatori Windows):
 •
@@ -39,6 +41,8 @@ Secretul de Epoca (Epoch Secret): Creatorul grupului genereaza un secret aleator
 Lanturi GSK1 (Group Sender Key 1): Din epoch_secret, fiecare membru isi deriva propriul lant de mesaje per expeditor. Astfel, fiecare utilizator trimite mesaje folosind chei unice derivate din secretul epocii curent.
 •
 Rotatia Epocii (PCS): Cand un membru nou se alatura sau cineva paraseste grupul, creatorul genereaza un nou epoch_secret si incrementeaza epoca (Epoch = Epoch + 1), asigurand ca noii membri nu pot citi mesajele trecute, iar cei plecati nu le pot citi pe cele viitoare.
+
+
 5. Transferul de Fisiere, Imagini si Mesaje Vocale (Voice)
 Atat in chat-ul 1:1, cat si in grupuri, transferul media este unificat:
 •
