@@ -51,6 +51,10 @@ FILE_START: Transmite ID-ul unic al transferului (16B), numele fisierului, dimen
 FILE_CHUNK: Transmite fiecare bucata numerotata, criptata individual.
 ◦
 FILE_END: Semnaleaza finalizarea. Destinatarul verifica dimensiunea, reasambleaza fisierul, il salveaza in seiful local .vault si afiseaza bula vizuala in interfata ( previzualizare imagine sau player audio Redă audio).
+
+
+
+
 6. Sincronizarea si Buffering-ul Asincron (PendingRelayInbox)
 Un aspect critic al ambelor aplicatii este rezolvarea problemelor de retea:
 •
